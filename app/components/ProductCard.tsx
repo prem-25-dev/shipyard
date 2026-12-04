@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "../data/products";
+import { asset } from "../lib/asset";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
@@ -8,7 +9,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="product-art" style={{ backgroundColor: product.color }}>
         <Image
           className="product-image"
-          src={product.image}
+          src={asset(product.image)}
           alt={`${product.name} product illustration`}
           width={460}
           height={345}
