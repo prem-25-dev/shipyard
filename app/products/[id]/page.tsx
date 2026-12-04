@@ -4,6 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
+import { asset } from "../../lib/asset";
 
 const ReviewsLoader = dynamic(
   () => import("../../components/ReviewsLoader"),
@@ -60,7 +61,7 @@ export default async function ProductPage({
         <div className="detail-art" style={{ backgroundColor: product.color }}>
           <Image
             className="detail-image"
-            src={product.image}
+            src={asset(product.image)}
             alt={`${product.name} product illustration`}
             width={900}
             height={675}
