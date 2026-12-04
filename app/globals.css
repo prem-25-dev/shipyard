@@ -18,7 +18,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: inherit;
 }
 
 a {
@@ -121,15 +121,17 @@ a {
 }
 
 .product-art {
+  overflow: hidden;
   display: grid;
   min-height: 205px;
   place-items: center;
 }
 
-.product-art span,
-.detail-art span {
-  font-size: 5rem;
-  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 12%));
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
 }
 
 .product-info {
@@ -198,13 +200,106 @@ a {
 }
 
 .detail-art {
+  overflow: hidden;
   display: grid;
   min-height: 480px;
   place-items: center;
 }
 
-.detail-art span {
-  font-size: 8rem;
+.detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 32px;
+}
+
+.reviews-section {
+  margin-top: 40px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.reviews-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.reviews-heading h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.reviews-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.reviews-button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reviews-button:focus-visible {
+  outline: 3px solid #7eaa91;
+  outline-offset: 3px;
+}
+
+.reviews-loading {
+  margin-top: 24px;
+  color: var(--muted);
+}
+
+.review-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.review-score {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.review-stars {
+  color: #b2782d;
+  letter-spacing: 0.1em;
+}
+
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.review-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.review-card p {
+  margin: 8px 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.review-card strong {
+  font-size: 0.85rem;
 }
 
 .detail-info {
@@ -284,8 +379,8 @@ a {
     min-height: 300px;
   }
 
-  .detail-art span {
-    font-size: 6rem;
+  .detail-image {
+    padding: 20px;
   }
 }
 
